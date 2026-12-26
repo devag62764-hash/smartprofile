@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Profile · FindIt{% endblock %}
+{% block content %}
+<div class="auth-wrap"><section class="auth-card"><span class="eyebrow dark">Account settings</span><h1>Your profile</h1><form method="POST" class="form-stack"><label>Username<input name="username" value="{{ user['username'] }}" required></label><label>Email address<input value="{{ user['email'] }}" disabled></label><button class="btn btn-primary" type="submit">Save profile</button></form><p class="muted">Member since {{ user['created_at'] or 'recently' }}</p></section></div>
+{% endblock %}

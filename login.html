@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Login · FindIt{% endblock %}
+{% block content %}
+<div class="auth-wrap"><section class="auth-card"><span class="eyebrow dark">Welcome back</span><h1>Log in to FindIt</h1><p class="muted">Continue making meaningful connections.</p>
+<form method="POST" class="form-stack">
+<label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+<label>Password<input name="password" type="password" placeholder="Your password" required></label>
+<button class="btn btn-primary" type="submit">Log in</button>
+</form><p class="auth-switch">New to FindIt? <a href="{{ url_for('signup') }}">Create an account</a></p></section></div>
+{% endblock %}

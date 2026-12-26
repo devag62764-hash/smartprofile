@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard · FindIt{% endblock %}
+{% block content %}
+<section class="dashboard-welcome"><div><span class="eyebrow">Administration</span><h1>Admin dashboard</h1><p>Review community accounts and reports.</p></div></section>
+<section class="section"><div class="section-heading"><div><span class="eyebrow dark">Accounts</span><h2>Users</h2></div></div>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr></thead><tbody>{% for user in users %}<tr><td>{{ user['username'] }}</td><td>{{ user['email'] }}</td><td>{{ 'Admin' if user['is_admin'] else 'Member' }}</td><td>{% if not user['is_admin'] %}<form method="POST" action="{{ url_for('make_admin') }}"><input type="hidden" name="email" value="{{ user['email'] }}"><button class="btn btn-small btn-primary">Make admin</button></form>{% else %}—{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<div class="section-heading"><div><span class="eyebrow dark">Moderation</span><h2>All item reports ({{ items|length }})</h2></div></div>
+<div class="item-grid">{% for item in items %}<article class="item-card"><div class="item-content"><span class="badge {{ item['status']|lower }}">{{ item['status'] }}</span><h3>{{ item['item_name'] }}</h3><p>{{ item['description'] }}</p><small>{{ item['user_email'] }} · {{ item['location'] }}</small></div></article>{% else %}<p>No reports yet.</p>{% endfor %}</div>
+</section>
+{% endblock %}

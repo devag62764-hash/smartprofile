@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Report {{ status }} item · FindIt{% endblock %}
+{% block content %}
+<div class="auth-wrap"><section class="auth-card wide"><span class="eyebrow dark">{{ 'Help someone find it' if status == 'Found' else 'Let the community help' }}</span><h1>Report {{ status|lower }} item</h1><p class="muted">Add clear details so the right person can recognise it.</p>
+<form method="POST" enctype="multipart/form-data" class="form-stack">
+<label>Item name<input name="item_name" type="text" placeholder="e.g. Black wallet" required></label>
+<label>Description<textarea name="description" rows="4" placeholder="Colour, brand, unique details..."></textarea></label>
+<label>{{ 'Found' if status == 'Found' else 'Last seen' }} location<input name="location" type="text" placeholder="Area, street or landmark" required></label>
+<label>Date<input name="date" type="date" required></label>
+<label>Contact detail (optional)<input name="contact" type="text" placeholder="Phone number or preferred contact"></label>
+<label>Item photo (optional)<input name="image" type="file" accept=".jpg,.jpeg,.png,.webp"></label>
+<button class="btn btn-primary" type="submit">Submit {{ status|lower }} report</button>
+</form><p class="auth-switch"><a href="{{ url_for('dashboard') }}">← Back to dashboard</a></p></section></div>
+{% endblock %}

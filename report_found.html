@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Report Found Item | Smart Lost & Found</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-header">
+            <h1>Report Found Item</h1>
+            <p>Help someone recover their lost item.</p>
+        </div>
+
+        <form action="/report-found" method="POST">
+
+            <label>Item Name</label>
+            <input type="text" name="item_name"
+                   placeholder="Enter item name" required>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Describe the item" required></textarea>
+
+            <label>Found Location</label>
+            <input type="text" name="location"
+                   placeholder="Where did you find it?" required>
+
+            <label>Found Date</label>
+            <input type="date" name="date" required>
+
+            <button type="submit">Submit Found Report</button>
+
+        </form>
+
+        <a class="back-link" href="/dashboard">Back to Dashboard</a>
+
+    </div>
+
+</body>
+</html>

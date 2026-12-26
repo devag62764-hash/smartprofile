@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Search items · FindIt{% endblock %}
+{% block content %}
+<section class="search-hero"><span class="eyebrow">Search the community</span><h1>Let’s find what’s missing.</h1><p>Search by item name, description or location.</p>
+<form class="search-form" action="{{ url_for('search') }}" method="GET"><input type="search" name="item" value="{{ query }}" placeholder="Try “keys”, “wallet” or “Coimbatore”"><select name="status"><option value="">All reports</option><option value="Lost" {% if status == 'Lost' %}selected{% endif %}>Lost</option><option value="Found" {% if status == 'Found' %}selected{% endif %}>Found</option></select><button class="btn btn-primary" type="submit">Search</button></form></section>
+<section class="section"><div class="section-heading"><div><span class="eyebrow dark">Results</span><h2>{{ items|length }} report(s) found</h2></div></div>
+{% if items %}<div class="item-grid">{% for item in items %}<article class="item-card">{% if item['image'] %}<img class="item-photo" src="{{ url_for('static', filename='uploads/' ~ item['image']) }}" alt="Item photo">{% else %}<div class="item-placeholder">⌕</div>{% endif %}<div class="item-content"><span class="badge {{ item['status']|lower }}">{{ item['status'] }}</span><h3>{{ item['item_name'] }}</h3><p>{{ item['description'] or 'No description provided.' }}</p><small>⌖ {{ item['location'] }} · {{ item['date'] }}</small>{% if item['contact'] %}<p class="contact-line">Contact: {{ item['contact'] }}</p>{% endif %}</div></article>{% endfor %}</div>{% else %}<div class="empty-state"><div>⌕</div><h3>No matching reports</h3><p>Try a different keyword or choose All reports.</p></div>{% endif %}
+</section>
+{% endblock %}
