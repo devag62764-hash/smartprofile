@@ -257,4 +257,4 @@ def save_item(status):
     description = request.form.get("description", "").strip()
     location = request.form.get("location", "").strip()
     date = request.form.get("date", "")
-    contact = request.form.get("contact
+    contact = request.form.get("contact","").strip()
